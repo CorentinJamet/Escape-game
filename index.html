@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clara V.">
+<meta name="theme-color" content="#070b14">
+<title>Dossier Clara V.</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #070b14;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+input, textarea, select {
+  -webkit-user-select: text;
+  user-select: text;
+  font-family: inherit;
+}
+.phone {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: radial-gradient(circle at 50% 0%, #162238 0%, #070b14 70%);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  position: relative;
+  overflow: hidden;
+}
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(7, 11, 20, 0.55);
+  z-index: 10;
+  flex-shrink: 0;
+}
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill-btn {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pill-btn:active {
+  background: #334155;
+}
+.battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f87171;
+  font-size: 11px;
+}
+.screen {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+.lockscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: 20px 18px 22px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, rgba(7, 11, 20, 0.96) 100%);
+}
+.lock-clock {
+  text-align: center;
+  margin-top: 8px;
+}
+.lock-time {
+  font-size: 58px;
+  font-weight: 200;
+  letter-spacing: -1px;
+  color: #f8fafc;
+  line-height: 1;
+}
+.lock-date {
+  font-size: 15px;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+.notif-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+}
+.notif-card {
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  padding: 12px 14px;
+  backdrop-filter: blur(8px);
+}
+.notif-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+.notif-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 2px;
+}
+.notif-body {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+.lock-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.pin-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #94a3b8;
+  transition: all 0.15s;
+}
+.pin-dot.filled {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+.pin-dot.err {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 270px;
+  margin: 0 auto;
+  width: 100%;
+}
+.key {
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(30, 41, 59, 0.72);
+  color: #f8fafc;
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.key:active {
+  background: rgba(56, 189, 248, 0.35);
+}
+.key.sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+.lock-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+.ghost-btn {
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ghost-btn.blue {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: 18px 18px 16px;
+}
+.home-banner {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+.home-banner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.banner-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+.banner-step {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+.progress-track {
+  height: 6px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 0.3s ease;
+}
+.banner-obj {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 14px;
+  margin-bottom: auto;
+}
+.app-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  position: relative;
+}
+.app-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.app-tile:active .app-icon {
+  transform: scale(0.94);
+}
+.app-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e2e8f0;
+  text-align: center;
+}
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  border: 2px solid #0b1120;
+}
+.dock {
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 22px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.dock-btn {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 10px 6px;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.dock-btn.accent {
+  background: rgba(2, 132, 199, 0.28);
+  border-color: #38bdf8;
+  color: #bae6fd;
+}
+.app-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: #0b1120;
+}
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #111827;
+  border-bottom: 1px solid #1f2937;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+.back-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #38bdf8;
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.app-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.app-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 28px;
+}
+.card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+.card.tap {
+  cursor: pointer;
+}
+.card.tap:active {
+  background: #1e293b;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.card-meta {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+.card-sub {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tag.locked {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+.tag.open {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+.tag.info {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.chat-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bubble {
+  max-width: 86%;
+  padding: 10px 13px;
+  border-radius: 15px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.bubble.in {
+  align-self: flex-start;
+  background: #1e293b;
+  color: #e2e8f0;
+  border-bottom-left-radius: 4px;
+}
+.bubble.out {
+  align-self: flex-end;
+  background: #0284c7;
+  color: #f8fafc;
+  border-bottom-right-radius: 4px;
+}
+.bubble-time {
+  display: block;
+  font-size: 10.5px;
+  opacity: 0.7;
+  margin-top: 4px;
+  text-align: right;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.photo-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.photo-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.photo-cap {
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+}
+.exif-box {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.text-input, .select-input {
+  width: 100%;
+  background: #070b14;
+  border: 1.5px solid #334155;
+  border-radius: 10px;
+  padding: 11px 12px;
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+}
+.text-input:focus, .select-input:focus {
+  border-color: #38bdf8;
+}
+.primary-btn {
+  background: #0284c7;
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.primary-btn:active {
+  background: #0369a1;
+}
+.primary-btn.full {
+  width: 100%;
+}
+.primary-btn.green {
+  background: #15803d;
+  border-color: #22c55e;
+}
+.err-msg {
+  color: #f87171;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.ok-msg {
+  color: #4ade80;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.mono-box {
+  background: #070b14;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+}
+.clue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  background: #070b14;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  margin-bottom: 7px;
+}
+.clue-digits {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #38bdf8;
+}
+.clue-desc {
+  font-size: 12px;
+  color: #cbd5e1;
+  text-align: right;
+  line-height: 1.3;
+}
+.map-wrap {
+  background: #070b14;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.map-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cam-btn {
+  cursor: pointer;
+}
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 14, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  padding: 18px;
+}
+.modal-bg.open {
+  display: flex;
+}
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 86dvh;
+  overflow-y: auto;
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.close-x {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 15px;
+  cursor: pointer;
+}
+.scratch-area {
+  width: 100%;
+  min-height: 190px;
+  background: #070b14;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 12px;
+  color: #e2e8f0;
+  font-size: 14px;
+  line-height: 1.45;
+  resize: vertical;
+  outline: none;
+}
+.field-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 5px;
+  display: block;
+}
+.shake {
+  animation: shake 0.3s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+.caesar-strip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  letter-spacing: 2px;
+  text-align: center;
+  background: #070b14;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 8px 6px;
+  color: #94a3b8;
+  word-break: break-all;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.stat-box {
+  background: #070b14;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+.stat-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+.stat-lbl {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar">
+    <span>21:47 • Hors réseau</span>
+    <div class="status-right">
+      <button class="pill-btn" id="scratchBtn">Brouillon</button>
+      <button class="pill-btn" id="soundBtn">Son : ON</button>
+      <span class="battery">14%</span>
+    </div>
+  </div>
+  <div class="screen" id="screen"></div>
+</div>
+
+<div class="modal-bg" id="medicalModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="card-title" style="color:#fca5a5;">Fiche Médicale d'Urgence</div>
+      <button class="close-x" onclick="closeModal('medicalModal')">✕</button>
+    </div>
+    <div class="mono-box">NOM : Clara Vasseur
+NÉE LE : 14/08/1998
+GROUPE : O+
+ALLERGIES : Aucune
+CONTACT D'URGENCE : Lucas (Compagnon)
+
+NOTE PERSONNELLE :
+Si j'oublie mon code PIN :
+[Jour de naissance] + [2 derniers chiffres de l'année de fondation du Domaine]</div>
+  </div>
+</div>
+
+<div class="modal-bg" id="scratchModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="card-title" style="color:#38bdf8;">Brouillon des Enquêteurs</div>
+      <button class="close-x" onclick="closeModal('scratchModal')">✕</button>
+    </div>
+    <div class="card-meta">Vos notes sont sauvegardées automatiquement.</div>
+    <textarea class="scratch-area" id="scratchArea" placeholder="Notez ici vos déductions, lots, horaires, lettres décalées..."></textarea>
+    <div class="caesar-strip">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
+    <button class="primary-btn full" onclick="closeModal('scratchModal')">Fermer</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="resetModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="card-title">Recommencer l'enquête ?</div>
+      <button class="close-x" onclick="closeModal('resetModal')">✕</button>
+    </div>
+    <div class="card-sub">Toute votre progression et votre brouillon seront réinitialisés à zéro.</div>
+    <div class="input-row">
+      <button class="pill-btn" style="flex:1;padding:11px;" onclick="closeModal('resetModal')">Annuler</button>
+      <button class="primary-btn" style="flex:1;background:#b91c1c;border-color:#ef4444;" onclick="confirmReset()">Réinitialiser</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="victoryModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="card-title" style="color:#4ade80;">CLARA RETROUVÉE !</div>
+    </div>
+    <div class="card-sub">Les secours ouvrent la porte du <strong>Caveau du Sous-Sol</strong> avec le code <strong>6143</strong>. Clara est saine et sauve, et <strong>Sébastien Klein</strong> est interpellé avant d'avoir pu quitter le Domaine avec la puce du Lot 15.</div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="statTime">00:00</div>
+        <div class="stat-lbl">Temps total</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statHints">0</div>
+        <div class="stat-lbl">Indices utilisés</div>
+      </div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="card-meta">RANG DU DUO</div>
+      <div class="card-title" id="statRank" style="color:#38bdf8;margin-top:4px;"></div>
+    </div>
+    <button class="primary-btn green full" onclick="closeModal('victoryModal')">Continuer à explorer</button>
+    <button class="pill-btn" style="padding:10px;" onclick="closeModal('victoryModal');openModal('resetModal')">Rejouer depuis le début</button>
+  </div>
+</div>
+
+<script>
+const SAVE_KEY = 'clara_vasseur_case_v1';
+
+function freshState() {
+  return {
+    unlocked: false,
+    note3Open: false,
+    note4Open: false,
+    vault1Open: false,
+    vault2Open: false,
+    solved: false,
+    view: 'lock',
+    sub: null,
+    pinBuffer: '',
+    selectedCam: null,
+    selectedPhoto: null,
+    showExif: false,
+    hintsUsed: 0,
+    hintLevels: {},
+    scratch: '',
+    sound: true,
+    startTime: Date.now(),
+    elapsed: 0
+  };
+}
+
+let S = loadState();
+let audioCtx = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = Object.assign(freshState(), JSON.parse(raw));
+      if (!parsed.unlocked) parsed.view = 'lock';
+      return parsed;
+    }
+  } catch (e) {}
+  return freshState();
+}
+
+function save() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+  } catch (e) {}
+}
+
+function tone(freq, dur, type) {
+  if (!S.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function openModal(id) {
+  tone(520, 0.05);
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  tone(400, 0.04);
+  document.getElementById(id).classList.remove('open');
+}
+
+function confirmReset() {
+  S = freshState();
+  save();
+  document.getElementById('scratchArea').value = '';
+  closeModal('resetModal');
+  render();
+}
+
+function formatDuration(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return m + ':' + s;
+}
+
+function getProgress() {
+  let done = 0;
+  if (S.unlocked) done++;
+  if (S.note3Open) done++;
+  if (S.note4Open) done++;
+  if (S.vault1Open) done++;
+  if (S.vault2Open) done++;
+  if (S.solved) done++;
+  return done;
+}
+
+function getCurrentStepKey() {
+  if (!S.unlocked) return 'pin';
+  if (!S.note3Open) return 'note3';
+  if (!S.note4Open) return 'note4';
+  if (!S.vault1Open) return 'vault1';
+  if (!S.vault2Open) return 'vault2';
+  return 'final';
+}
+
+const OBJECTIVES = {
+  pin: 'Déverrouiller le téléphone de Clara.',
+  note3: 'Résoudre l\'énigme des enchères pour ouvrir la Note #3.',
+  note4: 'Décrypter le mot de passe de la Note #4 grâce au Plan et aux Mails.',
+  vault1: 'Trouver le code du Coffre (Niveau 1) via la Galerie.',
+  vault2: 'Déduire le code de diagnostic du Coffre (Niveau 2).',
+  final: 'Identifier le complice, le lieu et le code de secours dans l\'app Enquête.'
+};
+
+const HINTS = {
+  pin: [
+    'Touche « Fiche Médicale » sur l\'écran de verrouillage et lis bien la notification du mail du Gala.',
+    'Jour de naissance de Clara = 14 (née le 14/08/1998). Le Domaine célèbre ses 100 ans (1926–2026), donc les 2 derniers chiffres de sa fondation sont 26.',
+    'Code PIN : 1426'
+  ],
+  note3: [
+    'Croise 3 sources : la Note #1, le message d\'Hélène Laurent (Messages) et la Photo 1 (Reçu de salle dans la Galerie).',
+    'Le Miroir = Lot 12. Il reste les lots 15, 18 et 21. Comme Lot(Sentinelle) < Lot(Sablier) < Lot(90 k€), on a forcément Sentinelle = 15, Sablier = 18 et Éclipse = 21 (90 k€). Donc Miroir = 90 - 15 = 75 k€, Sablier = 60 k€ (Photo 1), et il ne reste que 45 k€ pour La Sentinelle.',
+    'Mot de passe Note #3 : 1545'
+  ],
+  note4: [
+    'Ouvre l\'app Plans et touche chaque caméra pour compter combien sont orientées vers la Salle des Horloges (actives ET hors-ligne). Cherche ensuite le code chiffré dans le mail « Alerte Système ».',
+    'Il y a 3 caméras orientées vers la Salle des Horloges (CAM-02, CAM-03, CAM-04). Recule chaque lettre de PLUDJH de 3 rangs dans l\'alphabet (P→M, L→I, U→R, D→A, J→G, H→E).',
+    'Mot de passe Note #4 : MIRAGE'
+  ],
+  vault1: [
+    'Ouvre les 4 photos de la Galerie une par une, touche le bouton « Infos ⓘ » pour noter l\'heure EXIF exacte et repère le chiffre mis en évidence en ROUGE sur chaque image.',
+    'Ordre chronologique : 20h18 (Horloge → 4), 20h35 (Plaque Secteur → 9), 20h52 (Reçu de salle → 8), 21h29 (Badge Presse → 2).',
+    'Code Coffre Niveau 1 : 4982'
+  ],
+  vault2: [
+    'Commence par la ligne « Aucun chiffre correct » (7, 8, 4, 0) : élimine ces 4 chiffres dans toutes les autres lignes.',
+    'Sans 4, 0, 7 : la ligne 2 impose 9 en position 2. Il faut 3 chiffres parmi {1, 3, 6, 5} pour les 3 autres places, donc 2 est éliminé. La ligne 1 impose 3 en position 1. Les lignes 3 et 5 interdisent au 6 les positions 3 et 4 : 6 est éliminé ! Il reste 5 et 1, et 5 ne peut pas être en position 4.',
+    'Code Coffre Niveau 2 : 3951'
+  ],
+  final: [
+    '1) Compare les horaires des badges (Coffre) avec les alibis (Messages) et le passage privé sur le Plan. 2) Relis URGENCE_FINAL.txt avec le Plan. 3) Applique la formule du mail « Maintenance — Procédure Caveau ».',
+    '1) Victor est parti à 21h22, Hélène était sur scène, Morel au parking (21h38–21h46). Seul Sébastien Klein était dans la Bibliothèque (reliée par un passage privé au Bureau du Directeur où le badge #01 a été scanné à 21h39). 2) Sous la Salle des Horloges : Caveau du Sous-Sol. 3) 6 caméras au total, Badge Directeur #1, 4 œuvres au catalogue, Lot le plus cher = Lot 21 (2+1 = 3).',
+    'Complice : Sébastien Klein • Lieu : Caveau du Sous-Sol • Code d\'urgence : 6143'
+  ]
+};
+
+const CHATS = {
+  lucas: {
+    name: 'Lucas',
+    role: 'Compagnon',
+    preview: 'T\'as encore oublié ton code ? Regarde ta fiche médicale...',
+    time: '21:12',
+    messages: [
+      { out: false, text: 'Tu es bien arrivée au Domaine de Verneuil ?', time: '20:05' },
+      { out: true, text: 'Oui ! Ambiance très tendue ici. Je suis sûre que la vente cache un trafic.', time: '20:11' },
+      { out: false, text: 'Fais attention à toi. Au fait, t\'as encore changé ton code PIN ?', time: '21:10' },
+      { out: false, text: 'T\'as encore oublié ton code ? Regarde ta fiche médicale, t\'y as noté ta règle.', time: '21:12' }
+    ]
+  },
+  helene: {
+    name: 'Hélène Laurent',
+    role: 'Commissaire-priseur',
+    preview: 'Je suis coincée sur la scène de la Galerie Sud...',
+    time: '21:42',
+    messages: [
+      { out: true, text: 'Hélène, tu peux me confirmer quel numéro de lot porte Le Miroir ? Mon catalogue PDF est corrompu.', time: '20:28' },
+      { out: false, text: 'J\'ai vérifié le registre officiel pour toi : Le Miroir porte bien le numéro de lot 12.', time: '20:33' },
+      { out: true, text: 'Merci ! On se retrouve après la vente ?', time: '20:36' },
+      { out: false, text: 'Clara, tu es où ?? Je suis coincée sur la scène de la Galerie Sud devant 80 invités depuis 21h30 pour clôturer la vente du Lot 21, je ne peux pas bouger avant 21h50.', time: '21:42' }
+    ]
+  },
+  reception: {
+    name: 'Réception Domaine',
+    role: 'Conciergerie VIP',
+    preview: 'M. Morel est actuellement mobilisé au parking...',
+    time: '21:43',
+    messages: [
+      { out: false, text: 'Bonsoir Mme Vasseur, votre accréditation Presse est active pour toute la soirée.', time: '20:02' },
+      { out: true, text: 'Bonsoir, puis-je m\'entretenir 5 minutes avec le directeur, M. Delacroix ?', time: '21:31' },
+      { out: false, text: 'M. Delacroix a dû quitter le Domaine vers 21h25 pour une urgence familiale, confirmé par notre voiturier à la grille.', time: '21:35' },
+      { out: true, text: 'Et le chef de la sécurité, Julien Morel ?', time: '21:39' },
+      { out: false, text: 'M. Morel est actuellement mobilisé à la grille du parking depuis 21h38 suite à un accrochage entre deux véhicules (l\'agent de nuit est avec lui). Il ne revient pas avant 21h45.', time: '21:43' }
+    ]
+  },
+  marc: {
+    name: 'Marc (Rédac-Chef)',
+    role: 'Journal Le Méridien',
+    preview: 'Mets toutes tes preuves dans ton Coffre chiffré.',
+    time: '21:26',
+    messages: [
+      { out: false, text: 'Tu tiens quelque chose sur le collectionneur suisse Sébastien Klein ?', time: '21:20' },
+      { out: true, text: 'Oui, il est sur place ce soir. Je soupçonne qu\'il veut récupérer un objet caché dans l\'un des cadres.', time: '21:24' },
+      { out: false, text: 'Ne garde rien en clair. Mets toutes tes preuves dans ton Coffre chiffré.', time: '21:26' }
+    ]
+  }
+};
+
+const MAILS = [
+  {
+    id: 'gala',
+    from: 'Domaine de Verneuil',
+    subject: 'Invitation — Gala du Centenaire (1926–2026)',
+    time: 'Hier',
+    body: 'Madame Vasseur,\n\nNous sommes honorés de vous accueillir au Gala célébrant les 100 ans du Domaine de Verneuil (fondé en 1926).\n\nVotre badge Presse vous donne accès aux espaces communs. L\'accès au Bureau du Directeur et au Caveau du Sous-Sol reste strictement réservé aux badges autorisés.'
+  },
+  {
+    id: 'catalogue',
+    from: 'Maison d\'Enchères Laurent',
+    subject: 'Catalogue VIP — Les 4 œuvres majeures',
+    time: '18:40',
+    body: 'Liste officielle des 4 œuvres majeures présentées ce soir :\n\n• L\'Éclipse\n• Le Sablier\n• La Sentinelle\n• Le Miroir\n\nNuméros de lots attribués : Lot 12, Lot 15, Lot 18, Lot 21.\nEstimations officielles : 45 k€, 60 k€, 75 k€, 90 k€.\n\n[Erreur d\'affichage : le tableau de correspondance n\'a pas pu être chargé sur ce terminal.]'
+  },
+  {
+    id: 'alerte',
+    from: 'Système Verneuil <noreply@verneuil.local>',
+    subject: 'Alerte Système — REF-PLUDJH',
+    time: '21:04',
+    body: 'Transmission sécurisée de votre contact anonyme :\n\nCODE CHIFFRÉ : PLUDJH\n\nNe répondez pas à ce message. Appliquez la méthode convenue dans votre carnet de bord.'
+  },
+  {
+    id: 'maintenance',
+    from: 'Service Technique Verneuil',
+    subject: 'Maintenance — Procédure d\'urgence Caveau',
+    time: '16:15',
+    body: 'Note interne transférée par erreur sur le réseau Presse :\n\nEn cas de blocage électrique, la porte du Caveau du Sous-Sol s\'ouvre avec un code d\'urgence à 4 chiffres recalculé chaque soir de Gala :\n\n1er chiffre : Nombre total de caméras installées sur le plan du Domaine.\n2e chiffre : Numéro du badge du Directeur du Domaine.\n3e chiffre : Nombre d\'œuvres majeures figurant au catalogue VIP du soir.\n4e chiffre : Somme des chiffres du numéro de lot de la toile la plus chère (90 k€).'
+  }
+];
+
+const PHOTOS = [
+  {
+    id: 'p1',
+    title: 'Reçu de salle',
+    time: '20h52',
+    room: 'Galerie Sud',
+    camera: 'iPhone — f/1.8 • ISO 400',
+    note: 'Bordereau trouvé sur le pupitre de préparation.',
+    svg: `<svg viewBox="0 0 320 240">
+      <rect width="320" height="240" fill="#1e293b"/>
+      <rect x="46" y="24" width="228" height="192" rx="6" fill="#f1f5f9"/>
+      <rect x="64" y="42" width="120" height="12" rx="2" fill="#334155"/>
+      <text x="64" y="82" fill="#0f172a" font-size="14" font-weight="700" font-family="monospace">ENCHÈRE VERNEUIL</text>
+      <line x1="64" y1="92" x2="254" y2="92" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="64" y="122" fill="#0f172a" font-size="17" font-weight="700" font-family="monospace">LOT 18</text>
+      <text x="64" y="148" fill="#334155" font-size="15" font-weight="700" font-family="monospace">ESTIMATION : 60 k€</text>
+      <text x="64" y="184" fill="#64748b" font-size="11" font-family="monospace">STATUT : ENREGISTRÉ</text>
+      <circle cx="232" cy="64" r="22" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="3"/>
+      <text x="232" y="73" text-anchor="middle" fill="#dc2626" font-size="26" font-weight="800">8</text>
+    </svg>`
+  },
+  {
+    id: 'p2',
+    title: 'Horloge du Salon',
+    time: '20h18',
+    room: 'Salle des Horloges',
+    camera: 'iPhone — f/1.8 • ISO 640',
+    note: 'Une marque fraîche à la craie rouge sur le cadran.',
+    svg: `<svg viewBox="0 0 320 240">
+      <rect width="320" height="240" fill="#0f172a"/>
+      <circle cx="160" cy="120" r="92" fill="#1e293b" stroke="#94a3b8" stroke-width="6"/>
+      <circle cx="160" cy="120" r="82" fill="#f8fafc"/>
+      <text x="160" y="56" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">12</text>
+      <text x="196" y="66" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">1</text>
+      <text x="220" y="92" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">2</text>
+      <text x="228" y="125" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">3</text>
+      <circle cx="218" cy="154" r="14" fill="rgba(220,38,38,0.15)" stroke="#dc2626" stroke-width="3"/>
+      <text x="218" y="159" text-anchor="middle" fill="#dc2626" font-size="16" font-weight="800">4</text>
+      <text x="195" y="182" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">5</text>
+      <text x="160" y="192" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">6</text>
+      <text x="125" y="182" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">7</text>
+      <text x="102" y="158" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">8</text>
+      <text x="92" y="125" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">9</text>
+      <text x="104" y="92" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">10</text>
+      <text x="126" y="66" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">11</text>
+      <line x1="160" y1="120" x2="118" y2="144" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+      <line x1="160" y1="120" x2="212" y2="136" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="160" cy="120" r="5" fill="#0f172a"/>
+    </svg>`
+  },
+  {
+    id: 'p3',
+    title: 'Badge Presse',
+    time: '21h29',
+    room: 'Hall d\'Entrée',
+    camera: 'iPhone — f/1.8 • ISO 320',
+    note: 'Mon badge d\'accès avec la pastille de contrôle du soir.',
+    svg: `<svg viewBox="0 0 320 240">
+      <rect width="320" height="240" fill="#172033"/>
+      <path d="M135 0 L150 42 M185 0 L170 42" stroke="#38bdf8" stroke-width="6"/>
+      <rect x="84" y="36" width="152" height="178" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+      <rect x="84" y="36" width="152" height="40" rx="10" fill="#0f172a"/>
+      <text x="160" y="62" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700" letter-spacing="1">PRESSE VIP</text>
+      <circle cx="160" cy="112" r="22" fill="#cbd5e1"/>
+      <path d="M136 148 Q160 132 184 148" fill="#cbd5e1"/>
+      <text x="160" y="168" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">CLARA VASSEUR</text>
+      <text x="160" y="184" text-anchor="middle" fill="#64748b" font-size="10">DOMAINE DE VERNEUIL</text>
+      <rect x="194" y="176" width="32" height="30" rx="6" fill="#dc2626"/>
+      <text x="210" y="198" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800">2</text>
+    </svg>`
+  },
+  {
+    id: 'p4',
+    title: 'Plaque Secteur',
+    time: '20h35',
+    room: 'Couloir Est',
+    camera: 'iPhone — f/1.8 • ISO 500',
+    note: 'Plaque métallique fixée près de la Bibliothèque.',
+    svg: `<svg viewBox="0 0 320 240">
+      <rect width="320" height="240" fill="#0f172a"/>
+      <rect x="38" y="34" width="244" height="172" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="4"/>
+      <rect x="52" y="48" width="216" height="32" rx="4" fill="#1e293b"/>
+      <text x="160" y="69" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700" letter-spacing="1">PLAN D'ÉVACUATION</text>
+      <rect x="58" y="96" width="114" height="90" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+      <line x1="58" y1="140" x2="172" y2="140" stroke="#64748b" stroke-width="2"/>
+      <line x1="115" y1="96" x2="115" y2="186" stroke="#64748b" stroke-width="2"/>
+      <text x="115" y="122" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">AILE NORD</text>
+      <rect x="188" y="102" width="72" height="78" rx="8" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="3.5"/>
+      <text x="224" y="124" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="800">SECTEUR</text>
+      <text x="224" y="164" text-anchor="middle" fill="#dc2626" font-size="38" font-weight="800">9</text>
+    </svg>`
+  }
+];
+
+const CAMS = {
+  cam1: { id: 'CAM-01', target: 'Hall d\'Entrée', status: 'ACTIVE', detail: 'Couvre la porte principale et l\'accès à la Bibliothèque.' },
+  cam2: { id: 'CAM-02', target: 'Salle des Horloges', status: 'ACTIVE', detail: 'Orientée vers le mur Nord de la Salle des Horloges.' },
+  cam3: { id: 'CAM-03', target: 'Salle des Horloges', status: 'ACTIVE', detail: 'Orientée vers les vitrines Est de la Salle des Horloges.' },
+  cam4: { id: 'CAM-04', target: 'Salle des Horloges', status: 'HORS-LIGNE (21h40)', detail: 'Orientée vers l\'accès au Caveau (Salle des Horloges). Coupée manuellement depuis le boîtier du Bureau du Directeur.' },
+  cam5: { id: 'CAM-05', target: 'Bibliothèque', status: 'ACTIVE', detail: 'Couvre l\'entrée de la Bibliothèque (angle mort près du passage privé).' },
+  cam6: { id: 'CAM-06', target: 'Galerie Sud', status: 'ACTIVE', detail: 'Couvre la scène des enchères en continu.' }
+};
+
+function render() {
+  const scr = document.getElementById('screen');
+  document.getElementById('soundBtn').textContent = 'Son : ' + (S.sound ? 'ON' : 'OFF');
+  if (S.view === 'lock') {
+    scr.innerHTML = renderLock();
+    bindLock();
+  } else if (S.view === 'home') {
+    scr.innerHTML = renderHome();
+    bindHome();
+  } else if (S.view === 'messages') {
+    scr.innerHTML = renderMessages();
+  } else if (S.view === 'mails') {
+    scr.innerHTML = renderMails();
+  } else if (S.view === 'notes') {
+    scr.innerHTML = renderNotes();
+  } else if (S.view === 'gallery') {
+    scr.innerHTML = renderGallery();
+  } else if (S.view === 'map') {
+    scr.innerHTML = renderMap();
+  } else if (S.view === 'vault') {
+    scr.innerHTML = renderVault();
+  } else if (S.view === 'case') {
+    scr.innerHTML = renderCase();
+  } else if (S.view === 'hints') {
+    scr.innerHTML = renderHints();
+  }
+}
+
+function go(view, sub) {
+  tone(500, 0.04, 'triangle');
+  S.view = view;
+  S.sub = sub || null;
+  save();
+  render();
+  document.getElementById('screen').scrollTop = 0;
+}
+
+function renderLock() {
+  const dots = [0, 1, 2, 3].map(i => `<div class="pin-dot ${i < S.pinBuffer.length ? 'filled' : ''}" id="pdot${i}"></div>`).join('');
+  const keys = ['1','2','3','4','5','6','7','8','9','EFF','0','OK'];
+  return `
+  <div class="lockscreen">
+    <div class="lock-clock">
+      <div class="lock-time">21:47</div>
+      <div class="lock-date">Jeudi 19 Novembre</div>
+    </div>
+    <div class="notif-stack">
+      <div class="notif-card">
+        <div class="notif-head"><span>Mail • Domaine de Verneuil</span><span>Hier</span></div>
+        <div class="notif-title">Gala du Centenaire (1926–2026)</div>
+        <div class="notif-body">Bienvenue aux 100 ans du Domaine. Votre pass Presse est prêt.</div>
+      </div>
+      <div class="notif-card">
+        <div class="notif-head"><span>Messages • Lucas</span><span>21:12</span></div>
+        <div class="notif-title">Lucas</div>
+        <div class="notif-body">T'as encore oublié ton code ? Regarde ta fiche médicale, t'y as noté ta règle.</div>
+      </div>
+    </div>
+    <div class="lock-actions">
+      <div class="pin-dots" id="pinDots">${dots}</div>
+      <div class="keypad">
+        ${keys.map(k => `<button class="key ${k.length > 1 ? 'sub' : ''}" data-pin="${k}">${k}</button>`).join('')}
+      </div>
+      <div class="lock-footer">
+        <button class="ghost-btn" onclick="openModal('medicalModal')">Fiche Médicale</button>
+        <button class="ghost-btn blue" onclick="go('hints')">Indice</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function bindLock() {
+  document.querySelectorAll('[data-pin]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-pin');
+      if (val === 'EFF') {
+        tone(320, 0.04);
+        S.pinBuffer = S.pinBuffer.slice(0, -1);
+        render();
+        return;
+      }
+      if (val === 'OK') {
+        checkPin();
+        return;
+      }
+      if (S.pinBuffer.length < 4) {
+        tone(600, 0.05);
+        S.pinBuffer += val;
+        render();
+        if (S.pinBuffer.length === 4) setTimeout(checkPin, 140);
+      }
+    });
+  });
+}
+
+function checkPin() {
+  if (S.pinBuffer === '1426') {
+    tone(780, 0.1);
+    setTimeout(() => tone(1040, 0.16), 110);
+    S.unlocked = true;
+    S.pinBuffer = '';
+    S.view = 'home';
+    save();
+    render();
+  } else {
+    tone(150, 0.2, 'sawtooth');
+    const dots = document.getElementById('pinDots');
+    if (dots) {
+      dots.querySelectorAll('.pin-dot').forEach(d => d.classList.add('err'));
+      dots.classList.add('shake');
+    }
+    setTimeout(() => {
+      S.pinBuffer = '';
+      render();
+    }, 420);
+  }
+}
+
+function renderHome() {
+  const prog = getProgress();
+  const pct = Math.round((prog / 6) * 100);
+  const stepKey = getCurrentStepKey();
+  const notesBadge = (!S.note3Open ? 1 : 0) + (!S.note4Open ? 1 : 0);
+  const vaultBadge = (!S.vault1Open ? 1 : !S.vault2Open ? 1 : 0);
+  return `
+  <div class="home">
+    <div>
+      <div class="home-banner">
+        <div class="home-banner-top">
+          <span class="banner-tag">Téléphone de Clara Vasseur</span>
+          <span class="banner-step">${prog} / 6 étapes</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="banner-obj">${S.solved ? 'Affaire résolue ! Clara a été secourue.' : OBJECTIVES[stepKey]}</div>
+      </div>
+
+      <div class="app-grid">
+        <div class="app-tile" data-app="messages">
+          <div class="app-icon" style="background:linear-gradient(135deg,#16a34a,#15803d);">💬<span class="badge">4</span></div>
+          <div class="app-label">Messages</div>
+        </div>
+        <div class="app-tile" data-app="mails">
+          <div class="app-icon" style="background:linear-gradient(135deg,#0284c7,#1d4ed8);">✉️<span class="badge">4</span></div>
+          <div class="app-label">Mails</div>
+        </div>
+        <div class="app-tile" data-app="notes">
+          <div class="app-icon" style="background:linear-gradient(135deg,#eab308,#ca8a04);">📝${notesBadge ? `<span class="badge">${notesBadge}</span>` : ''}</div>
+          <div class="app-label">Notes</div>
+        </div>
+        <div class="app-tile" data-app="gallery">
+          <div class="app-icon" style="background:linear-gradient(135deg,#ec4899,#9333ea);">🖼️</div>
+          <div class="app-label">Galerie</div>
+        </div>
+        <div class="app-tile" data-app="map">
+          <div class="app-icon" style="background:linear-gradient(135deg,#14b8a6,#0f766e);">🗺️</div>
+          <div class="app-label">Plans</div>
+        </div>
+        <div class="app-tile" data-app="vault">
+          <div class="app-icon" style="background:linear-gradient(135deg,#475569,#1e293b);">🔐${vaultBadge ? `<span class="badge">!</span>` : ''}</div>
+          <div class="app-label">Coffre</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button class="dock-btn accent" onclick="go('case')"><span>🎯</span><span>Enquête</span></button>
+      <button class="dock-btn" onclick="go('hints')"><span>💡</span><span>Indices</span></button>
+      <button class="dock-btn" onclick="openModal('resetModal')"><span>↺</span><span>Reset</span></button>
+    </div>
+  </div>`;
+}
+
+function bindHome() {
+  document.querySelectorAll('[data-app]').forEach(el => {
+    el.addEventListener('click', () => go(el.getAttribute('data-app')));
+  });
+}
+
+function headerHtml(title, backAction) {
+  return `
+  <div class="app-header">
+    <button class="back-btn" onclick="${backAction}">‹ Retour</button>
+    <div class="app-title">${title}</div>
+    <div style="width:64px;"></div>
+  </div>`;
+}
+
+function renderMessages() {
+  if (S.sub && CHATS[S.sub]) {
+    const c = CHATS[S.sub];
+    return `
+    <div class="app-view">
+      ${headerHtml(c.name, "go('messages')")}
+      <div class="app-body">
+        <div class="card-meta" style="text-align:center;">${c.role}</div>
+        <div class="chat-wrap">
+          ${c.messages.map(m => `<div class="bubble ${m.out ? 'out' : 'in'}">${m.text}<span class="bubble-time">${m.time}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="app-view">
+    ${headerHtml('Messages', "go('home')")}
+    <div class="app-body">
+      ${Object.keys(CHATS).map(k => {
+        const c = CHATS[k];
+        return `
+        <div class="card tap" onclick="go('messages','${k}')">
+          <div class="card-head">
+            <div class="card-title">${c.name}</div>
+            <div class="card-meta">${c.time}</div>
+          </div>
+          <div class="card-meta" style="margin-bottom:4px;">${c.role}</div>
+          <div class="card-sub">${c.preview}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderMails() {
+  if (S.sub) {
+    const m = MAILS.find(x => x.id === S.sub);
+    if (m) {
+      return `
+      <div class="app-view">
+        ${headerHtml('Mail', "go('mails')")}
+        <div class="app-body">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:6px;">${m.subject}</div>
+            <div class="card-meta" style="margin-bottom:12px;">De : ${m.from} • ${m.time}</div>
+            <div class="card-sub" style="white-space:pre-line;">${m.body}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+  }
+  return `
+  <div class="app-view">
+    ${headerHtml('Mails', "go('home')")}
+    <div class="app-body">
+      ${MAILS.map(m => `
+      <div class="card tap" onclick="go('mails','${m.id}')">
+        <div class="card-head">
+          <div class="card-title">${m.from}</div>
+          <div class="card-meta">${m.time}</div>
+        </div>
+        <div class="card-sub" style="font-weight:600;color:#7dd3fc;">${m.subject}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderNotes() {
+  if (S.sub === 'n1') {
+    return `
+    <div class="app-view">
+      ${headerHtml('Note #1', "go('notes')")}
+      <div class="app-body">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px;">Mémo Enchères (Piste principale)</div>
+          <div class="card-sub" style="white-space:pre-line;">Je dois absolument retrouver le numéro de lot et l'estimation réelle de <strong>La Sentinelle</strong> avant la fin du Gala.
+
+Ce que j'ai pu noter en coulisses :
+• Le <strong>lot 12</strong> vaut exactement <strong>15 k€ de moins</strong> que <strong>L'Éclipse</strong>.
+• <strong>Le Sablier</strong> porte un numéro de lot plus élevé que <strong>La Sentinelle</strong>, mais inférieur à la toile estimée à <strong>90 k€</strong>.
+
+Croiser ça avec le catalogue (Mails), le registre d'Hélène et ma photo du reçu de salle.</div>
+        </div>
+      </div>
+    </div>`;
+  }
+  if (S.sub === 'n2') {
+    return `
+    <div class="app-view">
+      ${headerHtml('Note #2', "go('notes')")}
+      <div class="app-body">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px;">Profils des 4 personnes clés</div>
+          <div class="card-sub" style="white-space:pre-line;">• <strong>Victor Delacroix</strong> — Directeur du Domaine de Verneuil. Possède un accès total au Bureau et aux caméras.
+• <strong>Hélène Laurent</strong> — Commissaire-priseur. Dirige la vente dans la Galerie Sud.
+• <strong>Julien Morel</strong> — Chef de la sécurité. Gère les rondes et le parking.
+• <strong>Sébastien Klein</strong> — Collectionneur suisse. Très intéressé par les pièces anciennes du Domaine.</div>
+        </div>
+      </div>
+    </div>`;
+  }
+  if (S.sub === 'n3') {
+    return `
+    <div class="app-view">
+      ${headerHtml('Note #3', "go('notes')")}
+      <div class="app-body">
+        ${S.note3Open ? `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Carnet de bord — Enchères</div>
+            <span class="tag open">Déverrouillée</span>
+          </div>
+          <div class="card-sub" style="white-space:pre-line;margin-top:8px;">Confirmation : <strong>La Sentinelle (Lot 15, 45 k€)</strong> cache une puce cryptée dans son cadre.
+
+Mon contact m'a transmis le mot de passe de ma <strong>Note #4</strong> dans le mail <em>« Alerte Système »</em>, mais chiffré par décalage César :
+
+Chaque lettre a été <strong>avancée de N rangs</strong> dans l'alphabet (exemple : si N = 3, A devient D).
+
+<strong>N</strong> est égal au nombre de caméras orientées vers la <strong>Salle des Horloges</strong> sur le plan du Domaine.</div>
+        </div>` : `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Carnet de bord — Enchères</div>
+            <span class="tag locked">Verrouillée</span>
+          </div>
+          <div class="card-sub" style="margin-top:8px;">Mot de passe à 4 chiffres : le <strong>numéro de lot de La Sentinelle</strong> suivi de son <strong>estimation (en k€)</strong>.</div>
+          <div class="input-row">
+            <input class="text-input" id="n3Input" type="tel" maxlength="4" placeholder="Ex: 1275">
+            <button class="primary-btn" onclick="unlockNote3()">Ouvrir</button>
+          </div>
+          <div id="n3Err"></div>
+        </div>`}
+      </div>
+    </div>`;
+  }
+  if (S.sub === 'n4') {
+    return `
+    <div class="app-view">
+      ${headerHtml('Note #4', "go('notes')")}
+      <div class="app-body">
+        ${S.note4Open ? `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Source Anonyme — Accès Coffre</div>
+            <span class="tag open">Déverrouillée</span>
+          </div>
+          <div class="card-sub" style="white-space:pre-line;margin-top:8px;">J'ai planqué le journal électronique des badges dans mon <strong>Coffre (Niveau 1)</strong>.
+
+Pour retrouver son code à 4 chiffres :
+1. Ouvre les <strong>4 photos</strong> de ma Galerie.
+2. Sur chacune, un <strong>chiffre unique</strong> est mis en évidence en <strong>ROUGE</strong>.
+3. Classe ces 4 photos de la <strong>plus ancienne à la plus récente</strong> grâce à leurs métadonnées (bouton <strong>Infos ⓘ</strong>) pour former le code.</div>
+        </div>` : `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Source Anonyme — Accès Coffre</div>
+            <span class="tag locked">Verrouillée</span>
+          </div>
+          <div class="card-sub" style="margin-top:8px;">Saisis le mot de passe déchiffré (6 lettres).</div>
+          <div class="caesar-strip" style="margin-top:10px;">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
+          <div class="input-row">
+            <input class="text-input" id="n4Input" type="text" maxlength="10" placeholder="MOT DE PASSE" autocapitalize="characters">
+            <button class="primary-btn" onclick="unlockNote4()">Ouvrir</button>
+          </div>
+          <div id="n4Err"></div>
+        </div>`}
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="app-view">
+    ${headerHtml('Notes', "go('home')")}
+    <div class="app-body">
+      <div class="card tap" onclick="go('notes','n1')">
+        <div class="card-head"><div class="card-title">Note #1 — Mémo Enchères</div><span class="tag open">Ouverte</span></div>
+        <div class="card-sub">Indices sur les 4 toiles et leurs lots...</div>
+      </div>
+      <div class="card tap" onclick="go('notes','n2')">
+        <div class="card-head"><div class="card-title">Note #2 — Personnes clés</div><span class="tag open">Ouverte</span></div>
+        <div class="card-sub">Delacroix, Laurent, Morel, Klein...</div>
+      </div>
+      <div class="card tap" onclick="go('notes','n3')">
+        <div class="card-head"><div class="card-title">Note #3 — Carnet de bord</div><span class="tag ${S.note3Open ? 'open' : 'locked'}">${S.note3Open ? 'Ouverte' : 'Verrouillée'}</span></div>
+        <div class="card-sub">${S.note3Open ? 'Méthode César et caméras...' : 'Code à 4 chiffres requis (énigme des enchères)'}</div>
+      </div>
+      <div class="card tap" onclick="go('notes','n4')">
+        <div class="card-head"><div class="card-title">Note #4 — Source Anonyme</div><span class="tag ${S.note4Open ? 'open' : 'locked'}">${S.note4Open ? 'Ouverte' : 'Verrouillée'}</span></div>
+        <div class="card-sub">${S.note4Open ? 'Instructions d\'accès au Coffre Niveau 1...' : 'Mot de passe chiffré requis (6 lettres)'}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function unlockNote3() {
+  const val = (document.getElementById('n3Input').value || '').trim();
+  if (val === '1545') {
+    tone(820, 0.12);
+    S.note3Open = true;
+    save();
+    render();
+  } else {
+    tone(160, 0.18, 'sawtooth');
+    document.getElementById('n3Err').innerHTML = '<div class="err-msg">Code incorrect. Vérifie le lot puis l\'estimation de La Sentinelle.</div>';
+  }
+}
+
+function unlockNote4() {
+  const raw = (document.getElementById('n4Input').value || '').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (raw === 'MIRAGE') {
+    tone(820, 0.12);
+    S.note4Open = true;
+    save();
+    render();
+  } else {
+    tone(160, 0.18, 'sawtooth');
+    document.getElementById('n4Err').innerHTML = '<div class="err-msg">Mot de passe incorrect. Vérifie le décalage N sur le plan et le mail « Alerte Système ».</div>';
+  }
+}
+
+function renderGallery() {
+  if (S.sub) {
+    const p = PHOTOS.find(x => x.id === S.sub);
+    if (p) {
+      return `
+      <div class="app-view">
+        ${headerHtml(p.title, "S.showExif=false;go('gallery')")}
+        <div class="app-body">
+          <div class="card" style="padding:10px;">
+            <div style="border-radius:10px;overflow:hidden;">${p.svg}</div>
+            <div class="input-row" style="justify-content:space-between;align-items:center;">
+              <div class="card-meta">${p.note}</div>
+              <button class="pill-btn" style="color:#7dd3fc;border-color:#38bdf8;" onclick="S.showExif=!S.showExif;tone(520,0.04);render();">Infos ⓘ</button>
+            </div>
+          </div>
+          ${S.showExif ? `
+          <div class="exif-box">
+            <strong>MÉTADONNÉES EXIF</strong><br>
+            Date : Jeudi 19 Novembre<br>
+            Heure exacte : <strong style="color:#38bdf8;">${p.time}</strong><br>
+            Lieu : ${p.room}<br>
+            Appareil : ${p.camera}
+          </div>` : ''}
+        </div>
+      </div>`;
+    }
+  }
+  return `
+  <div class="app-view">
+    ${headerHtml('Galerie', "go('home')")}
+    <div class="app-body">
+      <div class="card-meta">4 photos prises ce soir au Domaine de Verneuil. Touche une photo pour l'examiner et voir ses infos EXIF.</div>
+      <div class="photo-grid">
+        ${PHOTOS.map(p => `
+        <div class="photo-card" onclick="S.showExif=false;go('gallery','${p.id}')">
+          <div class="photo-thumb">${p.svg}</div>
+          <div class="photo-cap"><span>${p.title}</span><span>›</span></div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderMap() {
+  const cam = S.selectedCam ? CAMS[S.selectedCam] : null;
+  return `
+  <div class="app-view">
+    ${headerHtml('Plan du Domaine', "go('home')")}
+    <div class="app-body">
+      <div class="card-meta">Touche une pastille <strong>C1–C6</strong> pour inspecter l'orientation et le statut de chaque caméra.</div>
+      <div class="map-wrap">
+        <svg viewBox="0 0 360 320">
+          <rect width="360" height="320" fill="#070b14"/>
+          <rect x="16" y="16" width="150" height="92" rx="6" fill="#111827" stroke="#334155" stroke-width="2"/>
+          <text x="91" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">BIBLIOTHÈQUE</text>
+          <text x="91" y="70" text-anchor="middle" fill="#64748b" font-size="9">Aile Nord-Ouest</text>
+
+          <rect x="184" y="16" width="160" height="92" rx="6" fill="#111827" stroke="#334155" stroke-width="2"/>
+          <text x="264" y="50" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">BUREAU DU</text>
+          <text x="264" y="64" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">DIRECTEUR</text>
+          <text x="264" y="80" text-anchor="middle" fill="#f59e0b" font-size="8.5">Boîtier Caméras (Badge #01)</text>
+
+          <line x1="166" y1="58" x2="184" y2="58" stroke="#f59e0b" stroke-width="3" stroke-dasharray="3 2"/>
+          <text x="175" y="47" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-weight="700">PASSAGE</text>
+          <text x="175" y="74" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-weight="700">PRIVÉ</text>
+
+          <rect x="16" y="122" width="124" height="88" rx="6" fill="#111827" stroke="#334155" stroke-width="2"/>
+          <text x="78" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">HALL D'ENTRÉE</text>
+          <text x="78" y="178" text-anchor="middle" fill="#64748b" font-size="9">Vers Grille & Parking</text>
+
+          <rect x="154" y="122" width="190" height="88" rx="6" fill="#132036" stroke="#38bdf8" stroke-width="2"/>
+          <text x="249" y="162" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">SALLE DES HORLOGES</text>
+          <text x="249" y="178" text-anchor="middle" fill="#94a3b8" font-size="9">Exposition & Horlogerie</text>
+
+          <rect x="16" y="224" width="166" height="80" rx="6" fill="#111827" stroke="#334155" stroke-width="2"/>
+          <text x="99" y="260" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">GALERIE SUD</text>
+          <text x="99" y="276" text-anchor="middle" fill="#64748b" font-size="9">Scène des Enchères</text>
+
+          <rect x="196" y="224" width="148" height="80" rx="6" fill="#1a1224" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="270" y="256" text-anchor="middle" fill="#d8b4fe" font-size="11" font-weight="700">CAVEAU DU SOUS-SOL</text>
+          <text x="270" y="271" text-anchor="middle" fill="#94a3b8" font-size="8.5">Sous la Salle des Horloges</text>
+          <text x="270" y="285" text-anchor="middle" fill="#c084fc" font-size="8.5">Digicode d'urgence</text>
+
+          <line x1="78" y1="108" x2="78" y2="122" stroke="#64748b" stroke-width="5"/>
+          <line x1="140" y1="166" x2="154" y2="166" stroke="#64748b" stroke-width="5"/>
+          <line x1="78" y1="210" x2="78" y2="224" stroke="#64748b" stroke-width="5"/>
+          <line x1="264" y1="108" x2="264" y2="122" stroke="#64748b" stroke-width="5"/>
+          <line x1="270" y1="210" x2="270" y2="224" stroke="#a855f7" stroke-width="5"/>
+
+          <polygon points="34,136 62,158 42,172" fill="rgba(34,197,94,0.18)"/>
+          <polygon points="172,136 206,154 190,170" fill="rgba(56,189,248,0.22)"/>
+          <polygon points="326,136 292,154 308,170" fill="rgba(56,189,248,0.22)"/>
+          <polygon points="249,198 228,176 270,176" fill="rgba(239,68,68,0.24)"/>
+          <polygon points="34,32 68,46 50,64" fill="rgba(34,197,94,0.18)"/>
+          <polygon points="34,240 68,254 50,272" fill="rgba(34,197,94,0.18)"/>
+
+          <g class="cam-btn" onclick="selectCam('cam1')">
+            <circle cx="32" cy="136" r="12" fill="${S.selectedCam==='cam1'?'#38bdf8':'#15803d'}" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="32" y="140" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">C1</text>
+          </g>
+          <g class="cam-btn" onclick="selectCam('cam2')">
+            <circle cx="170" cy="136" r="12" fill="${S.selectedCam==='cam2'?'#38bdf8':'#15803d'}" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="170" y="140" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">C2</text>
+          </g>
+          <g class="cam-btn" onclick="selectCam('cam3')">
+            <circle cx="328" cy="136" r="12" fill="${S.selectedCam==='cam3'?'#38bdf8':'#15803d'}" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="328" y="140" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">C3</text>
+          </g>
+          <g class="cam-btn" onclick="selectCam('cam4')">
+            <circle cx="249" cy="198" r="12" fill="${S.selectedCam==='cam4'?'#f87171':'#dc2626'}" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="249" y="202" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">C4</text>
+          </g>
+          <g class="cam-btn" onclick="selectCam('cam5')">
+            <circle cx="32" cy="32" r="12" fill="${S.selectedCam==='cam5'?'#38bdf8':'#15803d'}" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="32" y="36" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">C5</text>
+          </g>
+          <g class="cam-btn" onclick="selectCam('cam6')">
+            <circle cx="32" cy="240" r="12" fill="${S.selectedCam==='cam6'?'#38bdf8':'#15803d'}" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="32" y="244" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">C6</text>
+          </g>
+        </svg>
+      </div>
+
+      ${cam ? `
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">${cam.id} — ${cam.target}</div>
+          <span class="tag ${cam.id === 'CAM-04' ? 'locked' : 'open'}">${cam.status}</span>
+        </div>
+        <div class="card-sub" style="margin-top:6px;">${cam.detail}</div>
+      </div>` : `
+      <div class="card">
+        <div class="card-sub">Sélectionne une caméra sur le plan (C1 à C6) pour consulter sa zone surveillée et son état.</div>
+      </div>`}
+    </div>
+  </div>`;
+}
+
+function selectCam(id) {
+  tone(560, 0.05);
+  S.selectedCam = id;
+  save();
+  render();
+}
+
+function renderVault() {
+  if (!S.vault1Open) {
+    return `
+    <div class="app-view">
+      ${headerHtml('Coffre Sécurisé', "go('home')")}
+      <div class="app-body">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Coffre — Niveau 1</div>
+            <span class="tag locked">Verrouillé</span>
+          </div>
+          <div class="card-sub" style="margin-top:8px;">Code à 4 chiffres requis. (La méthode pour le retrouver se trouve dans la Note #4.)</div>
+          <div class="input-row">
+            <input class="text-input" id="v1Input" type="tel" maxlength="4" placeholder="Code 4 chiffres">
+            <button class="primary-btn" onclick="unlockVault1()">Valider</button>
+          </div>
+          <div id="v1Err"></div>
+        </div>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="app-view">
+    ${headerHtml('Coffre Sécurisé', "go('home')")}
+    <div class="app-body">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">LOGS_BADGES.txt</div>
+          <span class="tag open">Niveau 1 ouvert</span>
+        </div>
+        <div class="mono-box" style="margin-top:8px;">[REGISTRE DES BADGES — 19 NOV.]
+21h22 | Badge #01 (V. Delacroix - Directeur)
+      → Sortie Grille Principale
+21h31 | Badge #02 (H. Laurent)
+      → Entrée Galerie Sud (Scène)
+21h36 | Badge #04 (S. Klein)
+      → Entrée Bibliothèque
+21h38 | Badge #03 (J. Morel)
+      → Sortie Grille Principale (Parking)
+21h39 | Badge #01 (V. Delacroix) [!]
+      → Entrée Bureau du Directeur
+21h40 | ALERTE SYSTÈME
+      → CAM-04 coupée depuis Bureau
+21h44 | Badge #04 (S. Klein)
+      → Sortie Bibliothèque vers Hall
+21h46 | Badge #03 (J. Morel)
+      → Retour Hall d'Entrée</div>
+      </div>
+
+      ${S.vault2Open ? `
+      <div class="card" style="border-color:#22c55e;">
+        <div class="card-head">
+          <div class="card-title" style="color:#4ade80;">URGENCE_FINAL.txt</div>
+          <span class="tag open">Niveau 2 ouvert</span>
+        </div>
+        <div class="card-sub" style="white-space:pre-line;margin-top:8px;">21h44 — Si tu lis ceci, je suis enfermée sans réseau.
+
+Le complice s'est isolé dans une pièce calme avant d'emprunter le <strong>passage privé</strong> vers le Bureau du Directeur avec le badge volé de Delacroix pour couper CAM-04 à 21h40.
+
+Il m'a ensuite descendue et bouclée dans une pièce sans fenêtre, à la pierre humide, juste <strong>sous le tic-tac de la salle surveillée par les 3 caméras</strong>.
+
+J'ai réussi à glisser mon téléphone sous la porte dans le couloir. Utilise le mail de maintenance pour calculer le code d'urgence de cette porte et soumets tout dans l'app <strong>Enquête</strong> !</div>
+      </div>` : `
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">URGENCE_FINAL.txt (Niveau 2)</div>
+          <span class="tag locked">Verrouillé</span>
+        </div>
+        <div class="card-sub" style="margin:8px 0 10px;">Protocole de récupération : déduis le code à <strong>4 chiffres tous différents</strong> à partir de ces 5 traces de diagnostic :</div>
+        <div class="clue-row"><span class="clue-digits">3 4 8 2</span><span class="clue-desc">1 chiffre correct,<br><strong>bien placé</strong></span></div>
+        <div class="clue-row"><span class="clue-digits">4 9 0 7</span><span class="clue-desc">1 chiffre correct,<br><strong>bien placé</strong></span></div>
+        <div class="clue-row"><span class="clue-digits">5 1 2 6</span><span class="clue-desc">2 chiffres corrects,<br><strong>mal placés</strong></span></div>
+        <div class="clue-row"><span class="clue-digits">7 8 4 0</span><span class="clue-desc"><strong>Aucun</strong> chiffre<br>correct</span></div>
+        <div class="clue-row"><span class="clue-digits">1 3 6 5</span><span class="clue-desc">3 chiffres corrects,<br><strong>tous mal placés</strong></span></div>
+        <div class="input-row">
+          <input class="text-input" id="v2Input" type="tel" maxlength="4" placeholder="Code 4 chiffres">
+          <button class="primary-btn" onclick="unlockVault2()">Débloquer</button>
+        </div>
+        <div id="v2Err"></div>
+      </div>`}
+    </div>
+  </div>`;
+}
+
+function unlockVault1() {
+  const val = (document.getElementById('v1Input').value || '').trim();
+  if (val === '4982') {
+    tone(820, 0.12);
+    S.vault1Open = true;
+    save();
+    render();
+  } else {
+    tone(160, 0.18, 'sawtooth');
+    document.getElementById('v1Err').innerHTML = '<div class="err-msg">Code incorrect. Classe les 4 photos de la Galerie par heure EXIF (bouton ⓘ) et relève les chiffres rouges.</div>';
+  }
+}
+
+function unlockVault2() {
+  const val = (document.getElementById('v2Input').value || '').trim();
+  if (val === '3951') {
+    tone(880, 0.12);
+    setTimeout(() => tone(1120, 0.18), 110);
+    S.vault2Open = true;
+    save();
+    render();
+  } else {
+    tone(160, 0.18, 'sawtooth');
+    document.getElementById('v2Err').innerHTML = '<div class="err-msg">Code incorrect. Utilise le Brouillon pour barrer d\'abord 7, 8, 4 et 0.</div>';
+  }
+}
+
+function renderCase() {
+  return `
+  <div class="app-view">
+    ${headerHtml('Rapport d\'Enquête', "go('home')")}
+    <div class="app-body">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:6px;">Alerter les secours</div>
+        <div class="card-sub">Une fois toutes les preuves recoupées (Messages, Mails, Plan et Coffre), remplissez les 3 champs ci-dessous pour libérer Clara.</div>
+      </div>
+
+      <div class="card">
+        <div style="margin-bottom:14px;">
+          <label class="field-label">1. Qui est le complice qui a piégé Clara ?</label>
+          <select class="select-input" id="ansSuspect">
+            <option value="">-- Choisir un suspect --</option>
+            <option value="delacroix">Victor Delacroix (Directeur)</option>
+            <option value="laurent">Hélène Laurent (Commissaire-priseur)</option>
+            <option value="morel">Julien Morel (Chef sécurité)</option>
+            <option value="klein">Sébastien Klein (Collectionneur)</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label">2. Dans quelle pièce Clara est-elle retenue ?</label>
+          <select class="select-input" id="ansRoom">
+            <option value="">-- Choisir une pièce --</option>
+            <option value="biblio">Bibliothèque</option>
+            <option value="bureau">Bureau du Directeur</option>
+            <option value="hall">Hall d'Entrée</option>
+            <option value="horloges">Salle des Horloges</option>
+            <option value="galerie">Galerie Sud</option>
+            <option value="caveau">Caveau du Sous-Sol</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label">3. Code d'urgence de la porte (4 chiffres)</label>
+          <input class="text-input" id="ansCode" type="tel" maxlength="4" placeholder="Voir mail Maintenance">
+        </div>
+
+        <button class="primary-btn green full" onclick="submitCase()">Envoyer l'équipe de secours</button>
+        <div id="caseFeedback"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function submitCase() {
+  const s = document.getElementById('ansSuspect').value;
+  const r = document.getElementById('ansRoom').value;
+  const c = (document.getElementById('ansCode').value || '').trim();
+  const fb = document.getElementById('caseFeedback');
+
+  if (!s || !r || c.length < 4) {
+    tone(180, 0.12, 'sawtooth');
+    fb.innerHTML = '<div class="err-msg">Complète les 3 champs avant d\'envoyer les secours.</div>';
+    return;
+  }
+
+  const okS = s === 'klein';
+  const okR = r === 'caveau';
+  const okC = c === '6143';
+
+  if (okS && okR && okC) {
+    tone(784, 0.12);
+    setTimeout(() => tone(988, 0.12), 130);
+    setTimeout(() => tone(1175, 0.25), 260);
+    if (!S.solved) {
+      S.solved = true;
+      S.elapsed = Date.now() - S.startTime;
+      save();
+    }
+    showVictory();
+  } else {
+    tone(150, 0.22, 'sawtooth');
+    const checks = [
+      `• Complice : ${okS ? '<span style="color:#4ade80;">Correct</span>' : '<span style="color:#f87171;">Incorrect</span>'}`,
+      `• Pièce : ${okR ? '<span style="color:#4ade80;">Correct</span>' : '<span style="color:#f87171;">Incorrect</span>'}`,
+      `• Code d'urgence : ${okC ? '<span style="color:#4ade80;">Correct</span>' : '<span style="color:#f87171;">Incorrect</span>'}`
+    ];
+    fb.innerHTML = `<div class="err-msg" style="margin-top:10px;line-height:1.6;">Intervention impossible :<br>${checks.join('<br>')}</div>`;
+  }
+}
+
+function showVictory() {
+  document.getElementById('statTime').textContent = formatDuration(S.elapsed || (Date.now() - S.startTime));
+  document.getElementById('statHints').textContent = String(S.hintsUsed);
+  let rank = 'Duo Légendaire';
+  if (S.hintsUsed >= 1 && S.hintsUsed <= 3) rank = 'Fins Limiers';
+  else if (S.hintsUsed > 3) rank = 'Enquêteurs Tenaces';
+  document.getElementById('statRank').textContent = rank;
+  openModal('victoryModal');
+}
+
+function renderHints() {
+  const key = getCurrentStepKey();
+  const lvl = S.hintLevels[key] || 0;
+  const list = HINTS[key];
+  const backTarget = S.unlocked ? "go('home')" : "go('lock')";
+  return `
+  <div class="app-view">
+    ${headerHtml('Indices Progressifs', backTarget)}
+    <div class="app-body">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Étape actuelle</div>
+          <span class="tag info">${getProgress()} / 6</span>
+        </div>
+        <div class="card-sub" style="margin-top:6px;">${OBJECTIVES[key]}</div>
+      </div>
+
+      ${lvl >= 1 ? `<div class="card"><div class="card-meta" style="color:#38bdf8;margin-bottom:4px;">INDICE 1 — PISTE</div><div class="card-sub">${list[0]}</div></div>` : ''}
+      ${lvl >= 2 ? `<div class="card"><div class="card-meta" style="color:#fbbf24;margin-bottom:4px;">INDICE 2 — MÉTHODE</div><div class="card-sub">${list[1]}</div></div>` : ''}
+      ${lvl >= 3 ? `<div class="card"><div class="card-meta" style="color:#4ade80;margin-bottom:4px;">INDICE 3 — SOLUTION</div><div class="card-sub"><strong>${list[2]}</strong></div></div>` : ''}
+
+      ${lvl < 3 ? `
+      <button class="primary-btn full" onclick="revealNextHint('${key}')">
+        ${lvl === 0 ? 'Débloquer un premier coup de pouce' : lvl === 1 ? 'Voir la méthode détaillée' : 'Révéler la solution de cette étape'}
+      </button>` : `<div class="card-meta" style="text-align:center;">Tous les indices de cette étape sont affichés.</div>`}
+    </div>
+  </div>`;
+}
+
+function revealNextHint(key) {
+  tone(540, 0.08);
+  S.hintLevels[key] = Math.min(3, (S.hintLevels[key] || 0) + 1);
+  S.hintsUsed++;
+  save();
+  render();
+}
+
+document.getElementById('scratchBtn').addEventListener('click', () => {
+  document.getElementById('scratchArea').value = S.scratch || '';
+  openModal('scratchModal');
+});
+
+document.getElementById('scratchArea').addEventListener('input', e => {
+  S.scratch = e.target.value;
+  save();
+});
+
+document.getElementById('soundBtn').addEventListener('click', () => {
+  S.sound = !S.sound;
+  save();
+  if (S.sound) tone(620, 0.06);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
